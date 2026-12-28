@@ -19,7 +19,7 @@
 | --- | --- |
 | ![桌面效果](docs/images/desktop.jpg) | ![工作室](docs/images/studio.jpg) |
 
-右侧「花器与包装」库共 **10 款照片级款式**，每款都经过 AI 生成、精抠与逐款锚点标定：
+右侧「花器与包装」库共 **10 款照片级款式**，每款都经过精细抠图与逐款锚点标定：
 
 ![花器与包装库](docs/images/vessels.jpg)
 
@@ -115,8 +115,8 @@ BloomDesk/
 │   ├── FlowerRenderer.swift        # 程序化花材绘制（矢量回退）
 │   └── VesselRenderer.swift        # 程序化花器绘制（矢量回退）
 ├── Assets/
-│   ├── png/                        # App 实际打包的抠图素材（花材 / 花器 / hero 整图）
-│   └── raw/                        # AI 生成原图与抠图过程素材（不打包进 App）
+│   ├── png/                        # App 实际打包的透明底素材（花材 / 花器 / hero 整图）
+│   └── raw/                        # 原始照片与制作过程素材（不打包进 App）
 ├── docs/images/                    # README 截图
 ├── build.sh                        # 本地编译脚本（arm64）
 └── release.sh                      # Universal DMG 发版脚本
@@ -125,7 +125,7 @@ BloomDesk/
 ## 技术实现要点
 
 - **SwiftUI + AppKit 混合架构**：工作室用 SwiftUI 构建，桌面组件用无边框 `NSWindow`（`.desktopIcon + 1` 层级）承载 Core Graphics 绘制视图，兼顾开发效率与桌面层级 / 透明 / 拖动控制。
-- **照片级素材 + 程序化回退**：花艺主体来自 AI 生成并经 rembg 精抠的透明 PNG，按每款花器标定的瓶口锚点、开口宽度与吊牌孔位合成；素材缺失时自动回退到 Core Graphics 矢量绘制。
+- **照片级素材 + 程序化回退**：花艺主体采用精细抠修的透明 PNG 素材，按每款花器标定的瓶口锚点、开口宽度与吊牌孔位合成；素材缺失时自动回退到 Core Graphics 矢量绘制。
 - **统一吊牌系统**：牛皮纸竖排吊牌使用 `Songti SC`（简体宋体）逐字排版，避免手写体字体的日文异体错字问题。
 - **透明渲染纪律**：摄影棚光效（辉光 / 暗角）仅在非透明底色下绘制，保证透明模式窗口四角 alpha = 0。
 - **纯原生、无第三方依赖**：仅使用 AppKit / SwiftUI / CoreGraphics / CoreText / Foundation；无网络请求、无埋点。
