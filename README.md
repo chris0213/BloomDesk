@@ -7,6 +7,7 @@
 ![macOS](https://img.shields.io/badge/macOS-13.0%2B-blue)
 ![Architecture](https://img.shields.io/badge/架构-Universal%20(Apple%20Silicon%20%2F%20Intel)-success)
 ![Swift](https://img.shields.io/badge/Swift-5-orange)
+![License](https://img.shields.io/github/license/chris0213/BloomDesk)
 ![Release](https://img.shields.io/github/v/release/chris0213/BloomDesk)
 ![Downloads](https://img.shields.io/github/downloads/chris0213/BloomDesk/total)
 
@@ -143,4 +144,4 @@ A：对摄影整图预设手动更换花器 / 包装时，会退出整图模式�
 
 ## 许可
 
-本项目源码与素材暂未附带开源许可证（License），版权归作者所有。如需在你的项目中复用代码或素材，请先通过 GitHub Issues 联系作者。
+本项目基于 [MIT 许可证](LICENSE) 开源，源码与仓库内素材均可自由使用、修改与分发（包括商用），在副本中保留版权声明与许可文本即可。
