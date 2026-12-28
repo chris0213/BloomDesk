@@ -47,7 +47,19 @@
 
 ## 安装
 
-### 下载安装包（推荐普通用户）
+### Homebrew 安装（推荐，免手动放行）
+
+已安装 [Homebrew](https://brew.sh) 的 Mac 可直接执行：
+
+```bash
+brew tap chris0213/tap
+brew trust chris0213/tap   # 仅 Homebrew 7+ 需要；旧版本可跳过
+brew install --cask bloomdesk
+```
+
+Cask 会自动下载对应版本的 Universal DMG、把 BloomDesk 放入「应用程序」，并清除下载隔离属性，安装后即可直接打开，不会出现「Apple 无法验证」弹窗。升级时执行 `brew upgrade --cask bloomdesk`。
+
+### 下载 DMG 手动安装
 
 1. 前往 [Releases 页面](https://github.com/chris0213/BloomDesk/releases/latest) 下载最新的 `BloomDesk-<版本>-universal.dmg`。
 2. 打开 DMG，将 **BloomDesk** 拖入 **Applications** 文件夹。
@@ -138,7 +150,7 @@ BloomDesk/
 ## 常见问题
 
 **Q：打开 App 提示「Apple 无法验证 BloomDesk 是否包含恶意软件」/「未打开 BloomDesk」？**
-A：这是因为安装包未经过 Apple 公证（个人项目未使用 99 美元/年的开发者账号），并非 App 真的有恶意行为。请点「完成」而不是「移到废纸篓」，然后：右键 App 选「打开」；或在「系统设置 → 隐私与安全性」底部点「仍要打开」；也可以在终端执行 `xattr -dr com.apple.quarantine /Applications/BloomDesk.app` 后重新打开。从源码自行编译的版本不受此限制。
+A：这是因为手动下载的 DMG 未经过 Apple 公证（个人项目未使用 99 美元/年的开发者账号），并非 App 真的有恶意行为。最省心的方式是改用上面的 **Homebrew 安装**（自动清除隔离属性）；手动安装请点「完成」而不是「移到废纸篓」，然后右键 App 选「打开」，或在「系统设置 → 隐私与安全性」底部点「仍要打开」，也可以在终端执行 `xattr -dr com.apple.quarantine /Applications/BloomDesk.app` 后重新打开。从源码自行编译的版本不受此限制。
 
 **Q：桌面组件不见了？**
 A：点击顶部菜单栏的花笺图标，在「桌面组件」子菜单中选择对应花束的「定位」；或打开工作室重新「放到桌面」。
