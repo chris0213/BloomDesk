@@ -51,9 +51,13 @@
 
 1. 前往 [Releases 页面](https://github.com/chris0213/BloomDesk/releases/latest) 下载最新的 `BloomDesk-<版本>-universal.dmg`。
 2. 打开 DMG，将 **BloomDesk** 拖入 **Applications** 文件夹。
-3. 首次打开若提示「无法验证开发者」（当前版本未做 Apple 公证）：
-   - 在 App 上 **右键 → 打开**，在弹窗中再次点「打开」；或
-   - 前往 **系统设置 → 隐私与安全性**，点击「仍要打开」。
+3. 首次打开若被 macOS 拦截（提示「Apple 无法验证」「未打开 BloomDesk」，当前版本未做 Apple 公证），任选一种方式放行：
+   - 在「应用程序」中 **右键点 BloomDesk → 打开**，在弹窗中再点「打开」；
+   - 或先点弹窗的「完成」（**不要**点「移到废纸篓」），前往 **系统设置 → 隐私与安全性**，拉到最底部点击「仍要打开」；
+   - 若以上入口不出现，可在「终端」执行一条命令直接解除隔离（无需 sudo）：
+     ```bash
+     xattr -dr com.apple.quarantine /Applications/BloomDesk.app
+     ```
 4. 系统要求：**macOS 13.0 或更高版本**，Universal 包同时支持 Apple Silicon 与 Intel。
 
 > 也可以在 [Releases 页面](https://github.com/chris0213/BloomDesk/releases/latest) 直接查看校验信息。安装后启动 App，点击工作室右上角「放到桌面」即可看到桌面花束。
@@ -133,8 +137,8 @@ BloomDesk/
 
 ## 常见问题
 
-**Q：打开 DMG 提示 App 已损坏 / 无法验证？**
-A：这是因为安装包未经过 Apple 公证（不收取 99 美元开发者账号年费的个人项目）。右键点 App 选「打开」即可，或在「系统设置 → 隐私与安全性」底部放行；也可以按上面的步骤自行从源码编译。
+**Q：打开 App 提示「Apple 无法验证 BloomDesk 是否包含恶意软件」/「未打开 BloomDesk」？**
+A：这是因为安装包未经过 Apple 公证（个人项目未使用 99 美元/年的开发者账号），并非 App 真的有恶意行为。请点「完成」而不是「移到废纸篓」，然后：右键 App 选「打开」；或在「系统设置 → 隐私与安全性」底部点「仍要打开」；也可以在终端执行 `xattr -dr com.apple.quarantine /Applications/BloomDesk.app` 后重新打开。从源码自行编译的版本不受此限制。
 
 **Q：桌面组件不见了？**
 A：点击顶部菜单栏的花笺图标，在「桌面组件」子菜单中选择对应花束的「定位」；或打开工作室重新「放到桌面」。
