@@ -215,9 +215,7 @@ struct StudioView: View {
 
             HStack(spacing: 10) {
                 Button("清空花枝") {
-                    store.current.flowers.removeAll()
-                    store.selectedFlowerId = nil
-                    store.save()
+                    store.clearFlowers()
                 }
                 .buttonStyle(SoftButtonStyle())
                 Button("删除选中") { store.deleteSelectedFlower() }
@@ -241,6 +239,8 @@ struct StudioView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 vesselSection
+                Divider().background(PaletteUI.border)
+                tagSection
                 Divider().background(PaletteUI.border)
                 widgetSection
                 Divider().background(PaletteUI.border)
@@ -283,6 +283,24 @@ struct StudioView: View {
                 .contentShape(Rectangle())
                 .onTapGesture { store.changeVessel(v) }
             }
+        }
+    }
+
+    private var tagSection: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            SectionTitle("吊牌题字")
+            TextField("4–6 字最佳，如：前程顺遂", text: $store.current.cardSubtitle)
+                .textFieldStyle(.roundedBorder)
+                .font(.system(size: 12))
+                .onChange(of: store.current.cardSubtitle) { newValue in
+                    if newValue.count > 8 {
+                        store.current.cardSubtitle = String(newValue.prefix(8))
+                    }
+                    store.save()
+                }
+            Text("竖排宋体显示在花束牛皮纸吊牌上，最多 8 字")
+                .font(.system(size: 10))
+                .foregroundColor(PaletteUI.muted)
         }
     }
 

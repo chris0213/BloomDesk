@@ -145,7 +145,24 @@ final class StudioStore: ObservableObject {
 
     func addFlower(_ kind: FlowerKind) {
         let variant = selectedVariant[kind] ?? 0
-        current = ArrangementEngine.adding(FlowerSpec(kind: kind, variant: variant), to: current)
+        var next = ArrangementEngine.adding(FlowerSpec(kind: kind, variant: variant), to: current)
+        enterFlowerEditMode(&next)
+        current = next
+        selectedFlowerId = nil
+        save()
+    }
+
+    /// 摄影整图（heroImage）会整体覆盖花材合成层，导致手动增删/拖动花材不可见。
+    /// 首次进入自由编辑时退出整图模式，与手动更换花器的行为保持一致。
+    private func enterFlowerEditMode(_ arrangement: inout Arrangement) {
+        guard arrangement.heroImage != nil else { return }
+        arrangement.heroImage = nil
+        arrangement.tagAnchor = nil
+    }
+
+    func clearFlowers() {
+        enterFlowerEditMode(&current)
+        current.flowers.removeAll()
         selectedFlowerId = nil
         save()
     }
@@ -196,11 +213,14 @@ final class StudioStore: ObservableObject {
     }
 
     func editCurrent(_ arrangement: Arrangement) {
-        current = arrangement
+        var next = arrangement
+        enterFlowerEditMode(&next)
+        current = next
         save()
     }
 
     func deleteSelectedFlower() {
+        enterFlowerEditMode(&current)
         current.flowers.removeAll { $0.id == selectedFlowerId }
         selectedFlowerId = nil
         save()
