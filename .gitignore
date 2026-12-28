@@ -1,0 +1,17 @@
+.DS_Store
+**/.DS_Store
+
+# 构建产物（保留应用图标源文件）
+/build/*
+!/build/AppIcon.icns
+
+# 发布产物
+/dist/
+*.dmg
+*.zip
+
+# Xcode / SwiftPM
+.build/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
