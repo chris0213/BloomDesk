@@ -577,9 +577,7 @@ struct StoredPoint: Codable, Equatable {
 struct Arrangement: Codable, Identifiable, Equatable {
     var id: UUID
     var name: String
-    var cardTitle: String
     var cardSubtitle: String
-    var showCard: Bool
     var vessel: VesselKind
     var flowers: [FlowerPlacement]
     var styleName: String
@@ -596,8 +594,8 @@ struct Arrangement: Codable, Identifiable, Equatable {
     /// 较长的附言：不显示在桌面吊牌上，仅用于导出的心意卡片
     var cardMessage: String?
 
-    init(id: UUID = UUID(), name: String = "未命名花束", cardTitle: String = "For Mum",
-         cardSubtitle: String = "just because", showCard: Bool = false,
+    init(id: UUID = UUID(), name: String = "未命名花束",
+         cardSubtitle: String = "just because",
          vessel: VesselKind = .cobaltVase, flowers: [FlowerPlacement] = [],
          styleName: String = "自定义", size: WidgetSize = .medium,
          levelMode: WidgetLevelMode = .desktop, origin: StoredPoint? = nil,
@@ -606,9 +604,7 @@ struct Arrangement: Codable, Identifiable, Equatable {
          tagAnchor: StoredPoint? = nil, cardMessage: String? = nil) {
         self.id = id
         self.name = name
-        self.cardTitle = cardTitle
         self.cardSubtitle = cardSubtitle
-        self.showCard = showCard
         self.vessel = vessel
         self.flowers = flowers
         self.styleName = styleName

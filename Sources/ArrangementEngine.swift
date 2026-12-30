@@ -234,9 +234,7 @@ enum ArrangementEngine {
                                 level: WidgetLevelMode = .floating) -> Arrangement {
         Arrangement(
             name: preset.name,
-            cardTitle: "今日花语",
             cardSubtitle: preset.meaning,
-            showCard: true,
             vessel: preset.vessel,
             flowers: compose(preset.flowers, vessel: preset.vessel, style: preset.structure),
             styleName: preset.name,
@@ -477,7 +475,6 @@ enum ArrangementEngine {
 
         return Arrangement(
             name: names.randomElement()!,
-            cardTitle: "今日花语",
             cardSubtitle: base.meaning,
             vessel: vessel,
             flowers: compose(specs, vessel: vessel, style: base.structure),

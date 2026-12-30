@@ -36,7 +36,6 @@ final class StudioStore: ObservableObject {
     @Published var current: Arrangement
     @Published var deployed: [Arrangement] = []
     @Published var selectedFlowerId: UUID?
-    @Published var selectedVariant: [FlowerKind: Int] = [:]
     @Published var category: String = "全部"
     @Published var showingPresets = false
     @Published var dailyRotation = false
@@ -152,8 +151,7 @@ final class StudioStore: ObservableObject {
     }
 
     func addFlower(_ kind: FlowerKind) {
-        let variant = selectedVariant[kind] ?? 0
-        var next = ArrangementEngine.adding(FlowerSpec(kind: kind, variant: variant), to: current)
+        var next = ArrangementEngine.adding(FlowerSpec(kind: kind, variant: 0), to: current)
         enterFlowerEditMode(&next)
         current = next
         selectedFlowerId = nil
@@ -173,14 +171,6 @@ final class StudioStore: ObservableObject {
         current.flowers.removeAll()
         selectedFlowerId = nil
         save()
-    }
-
-    func selectVariant(_ kind: FlowerKind, _ variant: Int) {
-        selectedVariant[kind] = variant
-    }
-
-    func variant(for kind: FlowerKind) -> Int {
-        selectedVariant[kind] ?? 0
     }
 
     func applyPreset(_ preset: StylePreset) {

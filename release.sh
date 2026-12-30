@@ -1,10 +1,10 @@
 #!/bin/zsh
 # 生成花笺 BloomDesk macOS 通用安装包（arm64 + x86_64）
-# 用法: ./release.sh [版本号]   默认 1.1.1
+# 用法: ./release.sh [版本号]   默认 1.1.2
 set -e
 
 ROOT="${0:A:h}"
-VERSION="${1:-1.1.1}"
+VERSION="${1:-1.1.2}"
 APP="$ROOT/build/BloomDesk.app"
 BIN="$APP/Contents/MacOS/BloomDesk"
 DIST="$ROOT/dist"
