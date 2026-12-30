@@ -92,7 +92,7 @@ cd BloomDesk
 open build/BloomDesk.app
 
 # （可选）生成 Universal DMG 安装包：产物在 dist/
-./release.sh 1.1.0
+./release.sh 1.1.1
 ```
 
 ## 使用指南

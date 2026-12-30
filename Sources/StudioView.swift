@@ -84,7 +84,10 @@ struct StudioView: View {
 
             Button("风格灵感") { store.showingPresets = true }
                 .buttonStyle(SoftButtonStyle())
-            Button("收藏此束") { store.addFavorite() }
+            Button("收藏此束") {
+                store.addFavorite()
+                store.toast = "已收藏，可在「风格灵感」的「我的收藏」里找到"
+            }
                 .buttonStyle(SoftButtonStyle())
             Button("换一束") { store.reshuffle() }
                 .buttonStyle(SoftButtonStyle())
