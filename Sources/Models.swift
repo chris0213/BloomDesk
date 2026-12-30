@@ -79,6 +79,16 @@ enum FlowerKind: String, Codable, CaseIterable, Identifiable {
         }
     }
 
+    /// 花材的花语（花店常用寓意，一句话）
+    var language: String {
+        FlowerLanguage.table[self]?.0 ?? "美好祝福"
+    }
+
+    /// 由该花材联想到的四字吊牌短语
+    var suggestedTag: String {
+        FlowerLanguage.table[self]?.1 ?? "花开吉祥"
+    }
+
     var category: String {
         switch self {
         case .rose, .peony, .tulip, .carnation, .calla, .lily, .poppy,
@@ -308,6 +318,47 @@ enum FlowerKind: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+// MARK: - 花材花语与吊牌联想
+
+enum FlowerLanguage {
+    /// （花语一句话，四字吊牌短语）
+    static let table: [FlowerKind: (String, String)] = [
+        .rose: ("温柔的思念", "相思情长"),
+        .peony: ("富贵与娇羞", "富贵温柔"),
+        .tulip: ("热烈的告白", "爱意热烈"),
+        .delphinium: ("轻盈与正义", "青云直上"),
+        .chamomile: ("苦难中的力量", "坚韧安然"),
+        .sunflower: ("永恒的幸福", "金玉满堂"),
+        .hydrangea: ("富贵美满", "花开富贵"),
+        .gypsophila: ("真心与欢喜", "满心欢喜"),
+        .carnation: ("感激与华丽", "大吉大利"),
+        .calla: ("期待与希望", "未来可期"),
+        .lily: ("纯洁与美满", "百年好合"),
+        .eucalyptus: ("恩赐与回忆", "平安顺遂"),
+        .fern: ("生机与庇护", "枝叶扶疏"),
+        .poppy: ("安慰与缅怀", "平安喜乐"),
+        .gardenRose: ("炽热的爱", "爱意深长"),
+        .carnationPink: ("感恩与温柔", "感念亲恩"),
+        .hydrangeaBlue: ("团聚与美满", "团团圆圆"),
+        .gerbera: ("阳光与坚毅", "向阳而生"),
+        .lisianthus: ("真诚不变的爱", "真心如一"),
+        .alstroemeria: ("友谊与健康", "喜乐安康"),
+        .iris: ("光明与思念", "前程光明"),
+        .gladiolus: ("节节高升", "步步高升"),
+        .anthurium: ("热情与宏图", "鸿运当头"),
+        .orchid: ("高洁与幸福", "幸福自来"),
+        .protea: ("野性与胜利", "勇立潮头"),
+        .waxflower: ("高洁坚贞", "傲骨迎寒"),
+        .chrysBall: ("圆满长久", "圆圆满满"),
+        .daisy: ("天真与希望", "天真烂漫"),
+        .bellflower: ("永恒的爱", "矢志不渝"),
+        .solidago: ("美好开端", "飞黄腾达"),
+        .statice: ("永恒的情谊", "友谊长存"),
+        .monstera: ("健康长寿", "长寿安康"),
+        .palmLeaf: ("生机与腾达", "腾达向上"),
+    ]
+}
+
 struct FlowerPalette: Codable, Identifiable, Equatable {
     var name: String
     var main: String
@@ -347,6 +398,8 @@ enum VesselKind: String, Codable, CaseIterable, Identifiable {
     case kraftBouquet
     case linenBouquet
     case koreanBouquet
+    case koreanPink
+    case koreanSage
 
     var id: String { rawValue }
 
@@ -362,11 +415,18 @@ enum VesselKind: String, Codable, CaseIterable, Identifiable {
         case .kraftBouquet: return "牛皮纸花束"
         case .linenBouquet: return "法式亚麻花束"
         case .koreanBouquet: return "韩式柔雾花束"
+        case .koreanPink: return "韩式粉雾花束"
+        case .koreanSage: return "韩式绿雾花束"
         }
     }
 
     var isBouquet: Bool {
-        self == .kraftBouquet || self == .linenBouquet || self == .koreanBouquet
+        switch self {
+        case .kraftBouquet, .linenBouquet, .koreanBouquet, .koreanPink, .koreanSage:
+            return true
+        default:
+            return false
+        }
     }
 
     /// 瓶口中心在标准画布 (400 x 560) 中的坐标
@@ -387,6 +447,7 @@ enum VesselKind: String, Codable, CaseIterable, Identifiable {
         case .kraftBouquet: return 46
         case .linenBouquet: return 44
         case .koreanBouquet: return 50
+        case .koreanPink, .koreanSage: return 50
         }
     }
 
@@ -532,6 +593,8 @@ struct Arrangement: Codable, Identifiable, Equatable {
     var heroImage: String?
     /// 吊牌挂孔在 400×560 画布上的位置（随整图构图标定）
     var tagAnchor: StoredPoint?
+    /// 较长的附言：不显示在桌面吊牌上，仅用于导出的心意卡片
+    var cardMessage: String?
 
     init(id: UUID = UUID(), name: String = "未命名花束", cardTitle: String = "For Mum",
          cardSubtitle: String = "just because", showCard: Bool = false,
@@ -540,7 +603,7 @@ struct Arrangement: Codable, Identifiable, Equatable {
          levelMode: WidgetLevelMode = .desktop, origin: StoredPoint? = nil,
          backdrop: BackdropTone = .clear, swayEnabled: Bool = true,
          createdAt: Date = Date(), heroImage: String? = nil,
-         tagAnchor: StoredPoint? = nil) {
+         tagAnchor: StoredPoint? = nil, cardMessage: String? = nil) {
         self.id = id
         self.name = name
         self.cardTitle = cardTitle
@@ -557,6 +620,7 @@ struct Arrangement: Codable, Identifiable, Equatable {
         self.createdAt = createdAt
         self.heroImage = heroImage
         self.tagAnchor = tagAnchor
+        self.cardMessage = cardMessage
     }
 }
 

@@ -41,6 +41,14 @@ final class StudioStore: ObservableObject {
     @Published var showingPresets = false
     @Published var dailyRotation = false
     @Published var favorites: [Arrangement] = []
+    @Published var toast: String? {
+        didSet {
+            guard toast != nil else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) { [weak self] in
+                self?.toast = nil
+            }
+        }
+    }
 
     var onDeploy: ((Arrangement) -> Void)?
     var onFocusWidget: ((UUID) -> Void)?

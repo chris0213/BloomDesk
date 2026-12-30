@@ -2,14 +2,16 @@ import SwiftUI
 import AppKit
 
 enum PaletteUI {
-    static let bg = Color(hex: "#F5F2EB")
-    static let panel = Color(hex: "#FBF9F4")
-    static let card = Color(hex: "#FFFFFF")
-    static let border = Color(hex: "#E3DDD1")
-    static let ink = Color(hex: "#2B2824")
-    static let muted = Color(hex: "#8C8478")
-    static let accent = Color(hex: "#1B4FA8")
+    // 奶油纸 + 植物墨绿（参考低饱和花艺品牌配色）
+    static let bg = Color(hex: "#F3EEE2")
+    static let panel = Color(hex: "#FBF7ED")
+    static let card = Color(hex: "#FFFDF7")
+    static let border = Color(hex: "#E3DCC8")
+    static let ink = Color(hex: "#22382F")
+    static let muted = Color(hex: "#848B7C")
+    static let accent = Color(hex: "#203F34")
     static let clay = Color(hex: "#B26340")
+    static let seal = Color(hex: "#B04A3A")
 }
 
 extension Color {
@@ -44,8 +46,24 @@ struct StudioView: View {
         }
         .background(PaletteUI.bg)
         .foregroundColor(PaletteUI.ink)
+        .tint(PaletteUI.accent)
         .frame(minWidth: 1060, minHeight: 700)
         .onDeleteCommand { store.deleteSelectedFlower() }
+        .overlay(alignment: .bottom) {
+            if let toast = store.toast {
+                Text(toast)
+                    .font(.system(size: 12, weight: .medium))
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 9)
+                    .background(PaletteUI.accent.opacity(0.94))
+                    .foregroundColor(Color(hex: "#FBF7ED"))
+                    .cornerRadius(18)
+                    .shadow(color: Color.black.opacity(0.18), radius: 10, y: 3)
+                    .padding(.bottom, 18)
+                    .transition(.opacity.combined(with: .move(edge: .bottom)))
+            }
+        }
+        .animation(.easeInOut(duration: 0.2), value: store.toast)
         .sheet(isPresented: $store.showingPresets) {
             PresetSheet(store: store)
         }
@@ -57,7 +75,7 @@ struct StudioView: View {
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("花笺 BloomDesk")
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.system(size: 17, weight: .semibold, design: .serif))
                 Text("桌面花艺组件工作室")
                     .font(.system(size: 10))
                     .foregroundColor(PaletteUI.muted)
@@ -139,23 +157,28 @@ struct StudioView: View {
     }
 
     private func flowerCard(_ kind: FlowerKind) -> some View {
-        return VStack(spacing: 3) {
+        return VStack(spacing: 2) {
             Image(nsImage: ThumbnailFactory.flower(kind))
                 .resizable()
                 .aspectRatio(contentMode: .fit)
-                .frame(width: 56, height: 56)
+                .frame(width: 52, height: 52)
             Text(kind.displayName)
                 .font(.system(size: 11, weight: .medium))
+            Text(kind.language)
+                .font(.system(size: 8.5))
+                .foregroundColor(PaletteUI.muted)
+                .lineLimit(1)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
+        .padding(.vertical, 7)
+        .padding(.horizontal, 4)
         .background(PaletteUI.card)
         .cornerRadius(8)
         .overlay(RoundedRectangle(cornerRadius: 8)
             .stroke(PaletteUI.border, lineWidth: 1))
         .contentShape(Rectangle())
         .onTapGesture { store.addFlower(kind) }
-        .help("点击添加 \(kind.displayName)")
+        .help("添加 \(kind.displayName) · 花语：\(kind.language)")
     }
 
     // MARK: 中央画布
@@ -195,7 +218,7 @@ struct StudioView: View {
 
             ZStack {
                 RoundedRectangle(cornerRadius: 12)
-                    .fill(Color.white)
+                    .fill(PaletteUI.card)
                     .shadow(color: Color.black.opacity(0.06), radius: 12, y: 3)
                     .frame(width: 340, height: 476)
                     .overlay(RoundedRectangle(cornerRadius: 12)
@@ -241,6 +264,8 @@ struct StudioView: View {
                 vesselSection
                 Divider().background(PaletteUI.border)
                 tagSection
+                Divider().background(PaletteUI.border)
+                cardSection
                 Divider().background(PaletteUI.border)
                 widgetSection
                 Divider().background(PaletteUI.border)
@@ -298,10 +323,101 @@ struct StudioView: View {
                     }
                     store.save()
                 }
-            Text("竖排宋体显示在花束牛皮纸吊牌上，最多 8 字")
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 5) {
+                    ForEach(tagSuggestions, id: \.self) { phrase in
+                        Button {
+                            store.current.cardSubtitle = phrase
+                            store.save()
+                        } label: {
+                            Text(phrase)
+                                .font(.system(size: 10))
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3.5)
+                                .background(store.current.cardSubtitle == phrase
+                                            ? PaletteUI.accent.opacity(0.14)
+                                            : PaletteUI.card)
+                                .foregroundColor(store.current.cardSubtitle == phrase
+                                                 ? PaletteUI.accent : PaletteUI.muted)
+                                .cornerRadius(10)
+                                .overlay(RoundedRectangle(cornerRadius: 10)
+                                    .stroke(PaletteUI.border, lineWidth: 0.7))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            Text("竖排宋体显示在牛皮纸吊牌上，最多 8 字；短语按当前花材联想")
                 .font(.system(size: 10))
                 .foregroundColor(PaletteUI.muted)
         }
+    }
+
+    /// 题字推荐：当前花材的联想短语优先，补以经典吉祥话，去重取前 10 个
+    private var tagSuggestions: [String] {
+        var ordered: [String] = []
+        var seen = Set<String>()
+        for f in store.current.flowers {
+            let p = f.kind.suggestedTag
+            if seen.insert(p).inserted { ordered.append(p) }
+            if ordered.count >= 6 { break }
+        }
+        for p in ["前程顺遂", "安然自若", "好运常伴", "平安喜乐",
+                  "幸福安康", "财源茂盛", "吉星高照", "步步高升"] {
+            if seen.insert(p).inserted { ordered.append(p) }
+            if ordered.count >= 10 { break }
+        }
+        return ordered
+    }
+
+    private var cardSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SectionTitle("心意卡片")
+            Text("写一段附言，连同花束与吊牌导出成 3:4 高清卡片图，可直接发给朋友。附言只出现在卡片上，不会放上桌面吊牌。")
+                .font(.system(size: 10))
+                .foregroundColor(PaletteUI.muted)
+                .fixedSize(horizontal: false, vertical: true)
+            TextEditor(text: cardMessageBinding)
+                .font(.system(size: 12))
+                .frame(height: 64)
+                .padding(4)
+                .background(PaletteUI.card)
+                .cornerRadius(6)
+                .overlay(RoundedRectangle(cornerRadius: 6).stroke(PaletteUI.border, lineWidth: 0.8))
+            HStack(spacing: 8) {
+                Button {
+                    CardExporter.copyToPasteboard(store.current)
+                    store.toast = "卡片图已复制，可直接粘贴"
+                } label: {
+                    Label("复制卡片图", systemImage: "doc.on.doc")
+                        .font(.system(size: 11, weight: .medium))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(SoftButtonStyle())
+
+                Button {
+                    if CardExporter.saveWithPanel(store.current) {
+                        store.toast = "卡片已保存"
+                    }
+                } label: {
+                    Label("保存 PNG", systemImage: "square.and.arrow.down")
+                        .font(.system(size: 11, weight: .medium))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(SoftButtonStyle())
+            }
+        }
+    }
+
+    private var cardMessageBinding: Binding<String> {
+        Binding(
+            get: { store.current.cardMessage ?? "" },
+            set: { newValue in
+                let trimmed = String(newValue.prefix(80))
+                store.current.cardMessage = trimmed.isEmpty ? nil : trimmed
+                store.save()
+            }
+        )
     }
 
     private var widgetSection: some View {
@@ -419,7 +535,7 @@ struct SectionTitle: View {
     init(_ text: String) { self.text = text }
     var body: some View {
         Text(text)
-            .font(.system(size: 11, weight: .semibold))
+            .font(.system(size: 12, weight: .semibold, design: .serif))
             .foregroundColor(PaletteUI.ink)
     }
 }
@@ -465,7 +581,7 @@ struct PresetSheet: View {
                                     ForEach(store.favorites) { fav in
                                         VStack(spacing: 4) {
                                             ZStack(alignment: .topTrailing) {
-                                                RoundedRectangle(cornerRadius: 6).fill(Color.white)
+                                                RoundedRectangle(cornerRadius: 6).fill(PaletteUI.card)
                                                 ArrangementCanvas(arrangement: fav,
                                                                   interactive: false,
                                                                   animates: false)
@@ -513,7 +629,7 @@ struct PresetSheet: View {
                         ForEach(ArrangementEngine.presets, id: \.name) { preset in
                             VStack(spacing: 6) {
                                 ZStack {
-                                    RoundedRectangle(cornerRadius: 8).fill(Color.white)
+                                    RoundedRectangle(cornerRadius: 8).fill(PaletteUI.card)
                                     ArrangementCanvas(
                                         arrangement: ArrangementEngine.makeArrangement(from: preset),
                                         interactive: false,

@@ -67,7 +67,7 @@ final class ArrangementCanvasView: NSView {
             let geo = FlowerRenderer.geometry(for: f, vessel: arrangement.vessel, sway: sway)
             let r = f.kind.baseRadius * CGFloat(f.scale) * 1.22 + 6
             ctx.saveGState()
-            ctx.setStrokeColor(NSColor(hex: "#1B4FA8").withAlphaComponent(0.85).cgColor)
+            ctx.setStrokeColor(NSColor(hex: "#203F34").withAlphaComponent(0.85).cgColor)
             ctx.setLineWidth(1.4)
             ctx.setLineDash(phase: 0, lengths: [4, 3])
             ctx.addEllipse(in: CGRect(x: geo.head.x - r, y: geo.head.y - r, width: r * 2, height: r * 2))

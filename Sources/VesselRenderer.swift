@@ -15,6 +15,7 @@ enum VesselRenderer {
         case .wovenBasket: drawWovenBasket(ctx, mouth: mouth)
         case .celadonVase: drawCobaltVase(ctx, mouth: mouth)
         case .koreanBouquet: drawBouquet(ctx, mouth: mouth, kraft: false)
+        case .koreanPink, .koreanSage: drawBouquet(ctx, mouth: mouth, kraft: false)
         }
     }
 

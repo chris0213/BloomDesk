@@ -232,6 +232,16 @@ enum PhotoRenderer {
                                            targetHeight: 288, spreadHalfWidth: 50, openingHalfWidth: 48,
                                            rimColor: NSColor(hex: "#EADFC8"),
                                            tagHole: CGPoint(x: 262, y: 330)),
+        .koreanPink:       PhotoVesselSpec(asset: "korean_pink",
+                                           mouthAnchor: CGPoint(x: 0.50, y: 0.20),
+                                           targetHeight: 288, spreadHalfWidth: 50, openingHalfWidth: 48,
+                                           rimColor: NSColor(hex: "#D8A7B1"),
+                                           tagHole: CGPoint(x: 262, y: 330)),
+        .koreanSage:       PhotoVesselSpec(asset: "korean_sage",
+                                           mouthAnchor: CGPoint(x: 0.50, y: 0.20),
+                                           targetHeight: 288, spreadHalfWidth: 50, openingHalfWidth: 48,
+                                           rimColor: NSColor(hex: "#A9B79A"),
+                                           tagHole: CGPoint(x: 262, y: 330)),
     ]
 
     static func flowerAsset(for kind: FlowerKind) -> String {
